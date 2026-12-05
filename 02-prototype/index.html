@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juno sprint draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise work tool; a planning brief a teammate can read cold.
+   IDEA: the one-page sprint brief that lands before the planning meeting.
+   PICTURE: four pod capacity bars (carry-over, committed, other, reserve vs capacity line).
+   COLOUR and TYPE: black and white plus one mint field; Space Grotesk 700 + Inter.
+   LAYOUT: priority line and pod bars first, then decisions, change list, planning tool draft, Slack DM. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--mint:#b8f5d0;--mintink:#0f3d24;--warn:#e8452c;--card:light-dark(#f6f6f6,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:24px;margin-bottom:14px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.note{font-size:13px;color:var(--mute)}
+button{font:inherit;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid #3b4fd8;outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--mint);color:var(--mintink)}
+.top h1{font-size:clamp(30px,4.6vw,48px)}
+.prio{display:inline-block;margin:14px 0 6px;padding:8px 12px;border-radius:8px;background:#0f3d24;color:var(--mint);font-weight:600;font-size:15px}
+.meta{font-size:14px;margin-top:6px}
+.how{margin-top:16px;font-size:14px;max-width:760px}
+</style>
+<header class="band top"><div class="wrap">
+  <p class="note" style="color:var(--mintink);margin:0 0 8px">Juno · Draft run · Sample RocketShip scenario, illustrative numbers</p>
+  <h1>Sprint 19 draft: SSO doesn't fit Security before Oct 1</h1>
+  <div class="prio">Priority: P1 · Look at it: now · Reason: SSO work doesn't fit Security's capacity before the Oct 1 deadline</div>
+  <p class="meta">Sprint 19 · Sep 10 – Sep 30 · Planning meeting Sep 09 · Drafted Sep 02</p>
+  <p class="how"><strong>How it works.</strong> Juno drafts the sprint 7 days before planning and refreshes it on cutover day. It never saves the plan: the moves below sit as unsaved changes in the planning tool until the team commits them. Buttons here only record choices on this page.</p>
+</div></header>
+
+<style>
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.k{background:var(--card);border-radius:10px;padding:12px 14px}.k b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}
+.k span{font-size:13px;color:var(--mute)}
+.pods{display:grid;gap:14px}
+.pod{display:grid;grid-template-columns:170px minmax(0,1fr) 120px;gap:12px;align-items:center}
+.bar{position:relative;height:30px;background:var(--card);border-radius:6px;overflow:visible}
+.seg{position:absolute;top:0;bottom:0}
+.cap{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.pnum{font-size:14px;text-align:right;white-space:nowrap}.over{color:var(--warn);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:700px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.pod{grid-template-columns:minmax(0,1fr) auto}.pod .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>The sprint at a glance</h2>
+  <div class="glance" id="glance"></div>
+  <div class="pods" id="pods"></div>
+  <div class="legend" id="legend"></div>
+  <p class="note">Black line = pod capacity. Data Pipeline is down one engineer (leave through month end). Source: capacity record, Sprint 19.</p>
+</div></section>
+
+<style>
+.calls{display:grid;gap:14px}
+.call{border:1px solid var(--line);border-radius:12px;padding:16px}
+.call h3{font-size:18px;margin-bottom:6px}
+.call p{margin:4px 0}.sug{font-size:14px;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chosen{font-size:14px;margin-top:8px;font-weight:600}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Needs your call <span class="note" id="callcount"></span></h2>
+  <div class="calls" id="calls"></div>
+</div></section>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.g{background:var(--card);border-radius:10px;padding:14px}.g b{font:700 18px/1.2 "Space Grotesk",sans-serif}
+.g .r{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.flags li{margin:6px 0}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Decision groups</h2>
+  <div class="groups" id="groups"></div>
+  <h2 style="margin-top:28px">Flags</h2>
+  <ul class="flags">
+    <li>"Real-time Slack notifications" was promised to Acme Corp but isn't on the roadmap. Not added; needs a walk-back outside the sprint.</li>
+    <li>Pearson Co renewal ($50k ARR) is 45 days out and blocked by "Error 403". See Needs your call #2.</li>
+    <li>Q3 AI prototype would query reporting data, which Platform & Infra can't support until sharding ships in Q4.</li>
+  </ul>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.tog{display:flex;gap:6px;flex-wrap:wrap}.tog button{min-height:36px;padding:4px 10px;font-size:13px}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ovr{margin-top:12px;font-size:14px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Change list</h2>
+  <p class="note">Only the differences from what's already staged in Sprint 19. Override a move to see what Juno logs for its next run.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Ticket</th><th>Move</th><th>SP</th><th>Pod</th><th>Rung</th><th>Reason</th><th>Team</th></tr></thead><tbody id="changes"></tbody></table></div>
+  <p class="ovr" id="ovr"></p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h3{font-size:18px;margin-bottom:8px}
+.pending{list-style:none;padding:0;margin:8px 0}.pending li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.save{opacity:.45;cursor:not-allowed}
+.check{background:var(--mint);color:var(--mintink);border-radius:8px;padding:8px 10px;font-size:14px;margin-top:10px}
+.dm{font-size:14px;background:var(--card);border-radius:10px;padding:12px;white-space:pre-line}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="panel">
+    <h3>Planning tool: unsaved draft</h3>
+    <p class="note">What the team sees in the plan before the meeting.</p>
+    <ul class="pending" id="pending"></ul>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="save" disabled title="Juno never saves the plan">Save changes (team only)</button>
+      <button class="save" disabled title="Juno never discards the plan">Discard (team only)</button>
+    </div>
+    <div class="check" id="check"></div>
+  </div>
+  <div class="panel">
+    <h3>Slack message from the Claude app</h3>
+    <p class="note">Juno only messages the PM, through the Claude app so it arrives as a notification.</p>
+    <div class="dm" id="dm"></div>
+  </div>
+</div></section>
+
+<footer class="band note" style="padding-top:0"><div class="wrap">Sources: capacity record (Sprint 19), issue tracker (Sprint 18 open, Sprint 19 staged), Q3/Q4 roadmap, engineering capacity note, sales pipeline snapshot, strategy one-pager. Prototype: nothing is sent, saved or run, and choices reset on reload.<br>Known limitation (short-term): the planning tool has no direct connection yet, so Juno edits the plan through the built-in browser in the Claude desktop app, which is slow. Juno checks for a direct connection before every run and switches once it exists.</div></footer>
+
+<script>
+{
+const C={carry:'#7a7a7a',comm:'#0f3d24',other:'#4fc1c6',res:'#b8f5d0'};
+const pods=[
+ {n:'Platform & Infra',cap:60,carry:8,comm:38,other:0,res:12},
+ {n:'Security & Compliance',cap:30,carry:4,comm:24,other:0,res:6},
+ {n:'Data Pipeline',cap:32,carry:6,comm:0,other:20,res:6},
+ {n:'App & Frontend',cap:50,carry:4,comm:0,other:36,res:10}];
+const sum=k=>pods.reduce((a,p)=>a+p[k],0);
+const cap=sum('cap'),carry=sum('carry'),comm=sum('comm'),other=sum('other'),res=sum('res');
+const planned=carry+comm+other+res, work=comm+other;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('glance').innerHTML=[
+ [cap+' SP','Capacity'],[planned+' SP','Planned ('+(planned-cap)+' over)'],[res+' SP','Reserve for unplanned work'],[Math.round(comm/work*100)+'%','P0 share of planned work']
+].map(([b,s])=>`<div class="k"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+const max=Math.max(...pods.map(p=>Math.max(p.cap,p.carry+p.comm+p.other+p.res)));
+document.getElementById('pods').innerHTML=pods.map(p=>{
+ let x=0;const segs=[['carry',p.carry],['comm',p.comm],['other',p.other],['res',p.res]].map(([k,v])=>{const s=`<div class="seg" style="left:${x/max*100}%;width:${v/max*100}%;background:${C[k]}" title="${k}: ${v} SP"></div>`;x+=v;return s}).join('');
+ const tot=p.carry+p.comm+p.other+p.res,d=tot-p.cap;
+ return `<div class="pod"><div>${esc(p.n)}</div><div class="bar">${segs}<div class="cap" style="left:${p.cap/max*100}%"></div></div><div class="pnum ${d>0?'over':''}">${tot} / ${p.cap} SP${d>0?' · '+d+' over':''}</div></div>`}).join('');
+document.getElementById('legend').innerHTML=[['carry','Carry-over'],['comm','Committed, dated'],['other','Other planned'],['res','Reserve']].map(([k,l])=>`<span><i style="background:${C[k]}"></i>${l}</span>`).join('');
+
+const calls=[
+ {t:'Security is 4 SP over with SSO alone',b:'The Oct 1 SSO scope (24 SP) plus carry-over and reserve is 34 SP against 30.',s:'Suggested: confirm with the Acme rep whether Okta group sync is needed on day one, then choose.',o:['Shrink Security reserve to 2 SP','Move Okta group sync after Oct 1']},
+ {t:'Pearson Co "Error 403": hotfix now or wait for Q4?',b:'Permission errors are P0 under the strategy, but the permissions overhaul is planned for Q4 and Security has no review bandwidth this quarter.',s:'Suggested: ask Security for a review estimate before deciding.',o:['Hotfix in App & Frontend','Support workaround until Q4']},
+ {t:'Does the board date make the Q3 AI prototype a commitment?',b:'It has a board meeting date but no roadmap commitment, and App & Frontend has no room after this draft.',s:'Suggested: no, until it is scoped.',o:['Treat as committed','Keep out until scoped']}];
+const chosen={};
+const drawCalls=()=>{document.getElementById('calls').innerHTML=calls.map((c,i)=>`<div class="call"><h3>${i+1}. ${esc(c.t)}</h3><p>${esc(c.b)}</p><p class="sug">${esc(c.s)}</p><div class="opts">${c.o.map((o,j)=>`<button data-c="${i}" data-o="${j}" aria-pressed="${chosen[i]===j}">${esc(o)}</button>`).join('')}</div>${chosen[i]!==undefined?`<p class="chosen">Team chose: ${esc(c.o[chosen[i]])}</p>`:''}</div>`).join('');
+ const open=calls.length-Object.keys(chosen).length;document.getElementById('callcount').textContent=`· ${open} of ${calls.length} open`;};
+document.getElementById('calls').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;chosen[b.dataset.c]=+b.dataset.o;drawCalls();drawDM()});
+
+const groups=[
+ ['Carry-over',carry,1,'Open tickets from Sprint 18 across all pods.'],
+ ['Oct 1 SSO deadline',24,2,'Acme Corp deal depends on it.'],
+ ['Export migration phase 1',38,2,'Committed for end of Q3; Initech expansion depends on export reliability.'],
+ ['Reserve',res,3,'About 20% of each pod.'],
+ ['P3 work moved out',8,4,'App & Frontend was 8 SP over.']];
+document.getElementById('groups').innerHTML=groups.map(([n,sp,r,why])=>`<div class="g"><b>${esc(n)}: ${sp} SP</b><div class="r">Rung ${r}</div>${esc(why)}</div>`).join('');
+
+const changes=[
+ ['RS-311','Sprint 20 → Sprint 19',5,'Security',2,'Okta group sync is part of the Oct 1 SSO scope'],
+ ['RS-287','Backlog → Sprint 19',8,'Platform',2,'Export worker retries, needed for end-of-Q3 migration'],
+ ['RS-402','Sprint 19 → Backlog',5,'App & Frontend',4,'Dark mode is P3; pod was over capacity'],
+ ['RS-415','Sprint 19 → Backlog',3,'App & Frontend',4,'Onboarding email refresh is P3'],
+ ['RS-377','Sprint 19 → Sprint 20',5,'Data Pipeline',5,'Lineage spike is Q4 planned work; pod is down one engineer']];
+const over={};
+const drawChanges=()=>{document.getElementById('changes').innerHTML=changes.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td class="n">${c[2]}</td><td>${esc(c[3])}</td><td class="n">${c[4]}</td><td>${esc(c[5])}</td><td><div class="tog"><button data-k="${i}" data-v="0" aria-pressed="${!over[i]}">Keep</button><button data-k="${i}" data-v="1" aria-pressed="${!!over[i]}">Override</button></div></td></tr>`).join('');
+ const n=Object.values(over).filter(Boolean).length;
+ document.getElementById('ovr').textContent=n?`Overrides logged for Juno's next run: ${n} (${changes.filter((c,i)=>over[i]).map(c=>c[0]).join(', ')}). Juno reads these to calibrate future drafts.`:'No overrides yet.';
+ const kept=changes.filter((c,i)=>!over[i]);
+ document.getElementById('pending').innerHTML=kept.map(c=>`<li>${esc(c[0])} · Sprint: ${esc(c[1])}</li>`).join('')||'<li>No unsaved changes.</li>';
+ document.getElementById('check').textContent=`Planning tool shows ${kept.length} draft change${kept.length===1?'':'s'}; matches the change list.`;};
+document.getElementById('changes').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;over[b.dataset.k]=b.dataset.v==='1';drawChanges();drawDM()});
+
+const drawDM=()=>{const lines=calls.map((c,i)=>`${i+1}. ${c.t}${chosen[i]!==undefined?' (team chose: '+c.o[chosen[i]]+')':''}`).join('\n');
+ const kept=changes.filter((c,i)=>!over[i]).length;
+ document.getElementById('dm').textContent=`Juno · Sprint 19 draft is ready\nPriority: P1 · Look at it: now · SSO doesn't fit Security before Oct 1\n\nNeeds your call:\n${lines}\n\nDraft check: ${kept} unsaved changes in the plan, matches the change list.\nBrief and plan links attached. Nothing saved.`;};
+drawCalls();drawChanges();drawDM();
+}
+</script>
+</body>
+</html>
