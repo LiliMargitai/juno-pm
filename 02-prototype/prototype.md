@@ -4,7 +4,7 @@
 
 ## Prototype link
 
-[Juno sprint draft (prototype)](https://claude.ai/artifact/V6D8i8pTQeNS1KjzT82bXg). One screen with sample RocketShip data. Built with Claude.
+[Juno sprint draft (prototype)](https://lilimargitai.github.io/juno-pm/02-prototype/). One screen with sample RocketShip data. Built with Claude. Source: [index.html](index.html).
 
 ## What it demonstrates
 
