@@ -12,7 +12,7 @@
 
 ## Known limitation
 
-The planning tool (Jira Plans) has no MCP or direct connection yet. Until it does, Juno makes plan edits through the built-in browser in the Claude desktop app, driving the planning tool's own screens. That works (see the Dec 04, 2026 live test) but is far slower and more expensive than a direct connection: each change takes a few minutes, which is why the run limits and hourly pause below matter so much today. Juno checks for a direct connection at the start of every run and uses it as soon as one exists. This limitation is expected to be short-lived.
+The planning tool (Jira Plans) has no MCP or direct connection yet. Until it does, Juno makes plan edits through the built-in browser in the Claude desktop app, driving the planning tool's own screens. That works (see the Dec 04, 2026 live test) but is far slower and more expensive than a direct connection, which is why the run limits and hourly pause below matter so much today. Juno checks for a direct connection at the start of every run and uses it as soon as one exists. This limitation is expected to be short-lived.
 
 ## The harness
 
