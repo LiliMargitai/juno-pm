@@ -79,7 +79,6 @@ The planning tool (Jira Plans) has no MCP or direct connection yet. Until it doe
 - **Latency and cost target:**
   - **Planning-tool edits set the pace.** Until a direct connection exists, edits go through the built-in browser in the Claude desktop app; in the live test one edit took a few minutes including checks, so a large plan can run past an hour. A direct connection should cut this to seconds per change. The hourly pause puts that decision with the PM instead of letting the run continue unseen.
   - **Cost:** to be set from measurement, not guessed. The first shadow run records tokens and cost per read, per planning-tool change and per run, on the browser path. The ceiling is re-measured once a direct connection is in use, since browser edits are the main cost today. The ceiling is then set at 1.5× the measured cost of a 100-change run, and reviewed after three runs.
-  - _An earlier draft gave a $3-per-run target and a 30-minute run. Those were estimates without measurement and have been removed._
 
 ## 04 Memory · Data Requirements
 
