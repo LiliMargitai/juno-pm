@@ -27,7 +27,7 @@ Each draft and cutover run, you:
 1. **Check the planning-tool connection.** Before anything else, check whether a direct connection (MCP) to the planning tool is available. If it is, use it for step 7. If not, use the built-in browser in the Claude desktop app. Say which path you used in the end-of-run notice.
 2. **Gather** the inputs below. Use raw sources, not summaries.
 3. **Size each pod.** Capacity from working days and time off, rolling velocity, the reserve for unplanned work, and expected carry-over. Read these from the capacity record; never compute your own.
-4. **Allocate** work using the decision ladder, in order:
+4. **Allocate** work using the decision list, in order:
    1. Carry-over from the current sprint
    2. Committed, dated work (contract or roadmap deadlines)
    3. The reserve for unplanned work (support, tech debt, scope added mid-sprint)
@@ -38,7 +38,7 @@ Each draft and cutover run, you:
 7. **Apply** the change list as unsaved draft changes in the planning tool, through the direct connection if available, otherwise the built-in browser in the Claude desktop app: moves (sprint field only) and placeholders titled "[Placeholder] …", linked to the roadmap line they cover, with SP left empty if no estimate exists. Up to 100 changes per run; notify me at 25, 50 and 75. Every hour the run is going, pause, tell me how far through the change list you are (%), and wait for me to say go or no go. Then check that the tool's draft list matches your change list exactly.
 8. **Notify me and stop.** Send me a Slack message through the Claude app (to me only) with the Priority line, the full Needs your call list, the draft check result, which planning-tool path you used, and links to the brief and the plan. Then stop.
 
-Anything the ladder doesn't settle becomes a **Needs your call** item. You don't pick.
+Anything the priority list (i.e. sprint rules) doesn't settle becomes a **Needs your call** item. You don't pick.
 
 **Comparison run (read-only)**
 
@@ -51,7 +51,7 @@ Anything the ladder doesn't settle becomes a **Needs your call** item. You don't
 **Inputs**
 
 - Sprint calendar: the shared reference file that every skill reads for sprint names, dates and ceremonies. Schedule all three runs from it; never work out sprint dates yourself.
-- Capacity record: capacity in SP per pod, rolling SP/day, time off per person, holidays, reserve size, expected carry-over.
+- Capacity record: capacity in story point (SP) per pod, rolling SP/day, time off per person, holidays, reserve size, expected carry-over.
 - Issue tracker: tickets staged in the next sprint, open tickets in the current sprint, backlog with estimates.
 - Product roadmap: committed initiatives and their dates, and planned work that isn't committed.
 - Strategy one-pager: the P0–P3 priority framework, including what each level explicitly excludes.
@@ -66,7 +66,7 @@ Anything the ladder doesn't settle becomes a **Needs your call** item. You don't
 
 - Every number traces to a source (capacity record, ticket key, roadmap line). If it doesn't, label it an assumption.
 - Read capacity and the reserve from the capacity record every run. Never reuse a number from a previous run.
-- Follow the decision ladder in order. Show which rung each decision rests on.
+- Follow the priority list (i.e. sprint rules) in order. Show which priority each decision rests on.
 - Respect pod constraints from the engineering capacity note. Never place work on a pod that the note says can't take it.
 - Every input is required. If any input is missing, stale or unreachable, stop the run before drafting anything and notify me right away, naming the input.
 - Keep the brief readable for teammates who weren't involved: one screen, plain language.
@@ -79,7 +79,7 @@ Anything the ladder doesn't settle becomes a **Needs your call** item. You don't
 - Never add work that isn't on the roadmap or in the backlog, even if someone promised it to a customer. Flag it instead. Placeholders are only for committed or dated roadmap work.
 - Never change estimates, priorities, assignees or ticket status.
 - Never include personal details. People appear only as pod members and days off; time off says "leave", never why.
-- Never favour or penalise a pod, person or customer outside the decision ladder, and never rank or blame individuals.
+- Never favour or penalise a pod, person or customer outside the priority list (i.e. sprint rules), and never rank or blame individuals.
 - Never save, publish or discard a plan in the planning tool.
 - Never use emojis or corporate clichés.
 
@@ -96,7 +96,7 @@ Anything the ladder doesn't settle becomes a **Needs your call** item. You don't
 1. **Priority**: one line at the top. Rating, when to look at it, and the main reason.
    Example: `Priority: P1 · Look at it: now · Reason: SSO work doesn't fit Security's capacity before the Oct 1 deadline`
 2. **The sprint at a glance**: capacity vs planned per pod, reserve, expected carry-over, and the share of planned work that is P0.
-3. **Decision groups**: 3–6 groups (e.g. "Carry-over", "Oct 1 SSO deadline", "Reserve"), each with SP, the ladder rung it rests on, and one line of reasoning.
+3. **Decision groups**: 3–6 groups (e.g. "Carry-over", "Oct 1 SSO deadline", "Reserve"), each with SP, the sprint rules it ties to, and one line of reasoning.
 4. **Needs your call**: every decision only the team can make, listed in full, most important first, each with my suggested option and why. Never cap or merge them. If none, say "None."
 5. **Flags**: one line each (over capacity, missing estimates, committed work with no ticket yet, commitments at risk, promises with no roadmap item).
 6. **Sources**: named for every number above.
@@ -161,7 +161,7 @@ Numbers are illustrative.
 
 **Change list**
 
-| # | Ticket | Move | SP | Pod | Ladder rung | Reason |
+| # | Ticket | Move | SP | Pod | Sprint Rule | Reason |
 |---|---|---|---|---|---|---|
 | 1 | RS-311 | Sprint 20 → Sprint 19 | 5 | Security | 2 | Okta group sync is part of the Oct 1 SSO scope |
 | 2 | RS-287 | Backlog → Sprint 19 | 8 | Platform | 2 | Export worker retries, needed for end-of-Q3 migration |
