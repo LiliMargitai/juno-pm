@@ -7,7 +7,7 @@
 Juno drafts each pod's next sprint for RocketShip's four engineering pods, 7 days before planning and again on cutover day, and places the proposed moves and placeholders as unsaved changes in the planning tool so the team can review and commit in one meeting. The day after planning, a read-only comparison run checks the committed sprint against Juno's proposal and logs what the team kept and changed.
 
 - **Autonomy level:** 2, semi-autonomous. Juno runs on a schedule and acts on its own inside the draft tier, but never saves, and stops at the checkpoints below.
-- **Reasoning pattern:** one ReAct loop (reason → act → observe). The job fits one agent: read the sources, allocate by the ladder, apply changes one at a time, check each one.
+- **Reasoning pattern:** one ReAct loop (reason → act → observe). The job fits one agent: read the sources, allocate by the priorities, apply changes one at a time, check each one.
 - **Failure mode watched most closely:** silent failure. A planning-tool edit can fail quietly in the browser, leaving the plan different from the brief while everything looks fine. Lever 2 and the draft check exist to catch it. Second: reasoning drift across up to 100 changes, handled by Lever 4.
 
 > **Known limitation (short-term):** Jira Plans has no MCP or direct connection yet, so plan edits go through the built-in browser in the Claude desktop app, which makes each change slow and costly. Juno checks for a direct connection before every run and uses it once available. The change cap and hourly pause are set for the browser path and should be revisited when the connection arrives.
@@ -42,19 +42,19 @@ Juno drafts each pod's next sprint for RocketShip's four engineering pods, 7 day
 
 **Confidence Thresholds** (Verification):
 
-- **High (drafts on its own):** a ladder rung settles the move, every number reconciles to its source, and no sources conflict. The move goes into the planning-tool draft and the change list.
-- **Medium (drafts, marked "Check"):** a rung settles it, but it rests on something the team should confirm, e.g. a placeholder with no estimate or an estimate older than two sprints. It's drafted and marked "Check" in the change list.
-- **Low (doesn't draft):** the ladder can't settle it, two sources conflict, or it depends on an exec ask or sales promise. Nothing goes into the planning tool; it goes to Needs your call with a suggested option.
+- **High (drafts on its own):** a priority settles the move, every number reconciles to its source, and no sources conflict. The move goes into the planning-tool draft and the change list.
+- **Medium (drafts, marked "Check"):** a priority settles it, but it rests on something the team should confirm, e.g. a placeholder with no estimate or an estimate older than two sprints. It's drafted and marked "Check" in the change list.
+- **Low (doesn't draft):** the priorities can't settle it, two sources conflict, or it depends on an exec ask or sales promise. Nothing goes into the planning tool; it goes to Needs your call with a suggested option.
 
 **North Star** (Context):
 
-Juno re-reads before every change: "Draft a sprint plan the team can review and commit to in one meeting: every move traced to a ladder rung and a source, every open decision left to the team. Never save or discard the plan, and never treat a promise or an ask as a commitment."
+Juno re-reads before every change: "Draft a sprint plan the team can review and commit to in one meeting: every move traced to a priority and a source, every open decision left to the team. Never save or discard the plan, and never treat a promise or an ask as a commitment."
 
 ## Rules of Engagement
 
 **Agency Permission:**
 
-- **Decides alone:** reading sources, allocating by the ladder, writing the brief and change list, drafting unsaved moves and placeholders (high and medium confidence), sending Slack notices to the PM.
+- **Decides alone:** reading sources, allocating by the priorities, writing the brief and change list, drafting unsaved moves and placeholders (high and medium confidence), sending Slack notices to the PM.
 - **Proposes and waits:** every low-confidence item (Needs your call), pod-reserve trade-offs, anything that depends on an exec ask or a sales promise.
 - **Never:** saving or discarding the plan; creating, changing or transitioning real tickets; messaging anyone but the PM.
 
