@@ -24,7 +24,7 @@ Juno drafts each pod's next sprint for RocketShip's four engineering pods, 7 day
   - the draft count after an edit doesn't go up by exactly one;
   - verification fails after one retry;
   - the run reaches its cost ceiling (set at 1.5× the measured cost of a 100-change run after the first shadow run).
-- **Timeout:** every hour of wall clock, Juno pauses and sends the PM how far through the change list it is (% of changes applied), then waits for "go" or "no go". No go stops the run; go continues it to the next hour.
+- **Timeout:** every hour of wall clock, Juno pauses and sends the PM how far through the change list it is (% of changes applied), until the PM says go or no go. No answer within 15 minutes counts as no go. No go stops the run; go continues it to the next hour. 
 
 **Structured Tool Outputs** (Tools):
 
@@ -54,8 +54,8 @@ Juno re-reads before every change: "Draft a sprint plan the team can review and 
 
 **Agency Permission:**
 
-- **Decides alone:** reading sources, allocating by the priorities, writing the brief and change list, drafting unsaved moves and placeholders (high and medium confidence), sending Slack notices to the PM.
-- **Proposes and waits:** every low-confidence item (Needs your call), pod-reserve trade-offs, anything that depends on an exec ask or a sales promise.
+- **Decides alone:** reading sources, allocating by the priorities, writing the brief and change list, drafting unsaved moves and placeholders that the priority list settles, sending Slack notices to the PM.
+- **Proposes and waits:** every item the priority list doesn't settle (Needs your call), pod-reserve trade-offs, anything that depends on an exec ask or a sales promise.
 - **Never:** saving or discarding the plan; creating, changing or transitioning real tickets; messaging anyone but the PM.
 
 **Access Control:**
@@ -70,7 +70,7 @@ Juno re-reads before every change: "Draft a sprint plan the team can review and 
 - **Missing or stale input:** stop before drafting; Slack notice naming the input. The PM fixes it and re-runs.
 - **Tool fails twice, or the draft count doesn't move by one:** stop editing; the brief is saved with "Not verified" and the last successful change; Slack notice with what failed.
 - **100 changes reached:** stop editing; brief saved with the full change list (applied and not yet applied); Slack notice.
-- **No go at an hourly pause:** stop editing; brief saved with applied and not-yet-applied changes marked; what's already drafted stays in the plan. While waiting for an answer, Juno makes no changes.
+- **No go, or no answer within 15 minutes, at an hourly pause:** stop editing; brief saved with applied and not-yet-applied changes marked; what's already drafted stays in the plan. While waiting for an answer, Juno makes no changes.
 - **Draft list doesn't match the change list:** list the mismatch, stop. Never discard changes to make it match.
 - **Slack notice fails twice:** the brief's first line says "PM not notified", so the next person to open it sees it.
 
